@@ -17,9 +17,9 @@
   {% else %}
   <link rel="manifest" href="{{ racine }}static/manifest.webmanifest">
   {% endif %}
-  <link rel="icon" href="{{ racine }}static/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{{ racine }}static/apple-touch-icon.png">
-  <link rel="stylesheet" href="{{ racine }}static/style.css">
+  <link rel="icon" href="{{ racine }}static/icon.svg?v={{ v }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ racine }}static/apple-touch-icon.png?v={{ v }}">
+  <link rel="stylesheet" href="{{ racine }}static/style.css?v={{ v }}">
 </head>
 <body class="{% block classe %}{% endblock %}">
   <header class="entete">
@@ -33,6 +33,6 @@
   <main class="contenu">
 {% block contenu %}{% endblock %}
   </main>
-  {% block scripts %}<script src="{{ racine }}static/app.js" defer></script>{% endblock %}
+  {% block scripts %}<script src="{{ racine }}static/app.js?v={{ v }}" defer></script>{% endblock %}
 </body>
 </html>

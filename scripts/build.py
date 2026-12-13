@@ -20,6 +20,7 @@ Le dépôt GitHub (pour la page « Ajouter ») vient de GITHUB_REPOSITORY.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -155,6 +156,12 @@ def construire(sortie: Path) -> None:
 
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     livres = charger_livres()
+    # Version des fichiers statiques : change dès qu'un fichier change (contourne le cache)
+    empreinte = hashlib.sha1()
+    for f in sorted(DOSSIER_STATIC.rglob("*")):
+        if f.is_file():
+            empreinte.update(f.name.encode() + f.read_bytes())
+    env.globals["v"] = empreinte.hexdigest()[:8]
 
     if sortie.exists():
         shutil.rmtree(sortie)
