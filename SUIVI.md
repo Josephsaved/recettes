@@ -10,6 +10,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 ### 📌 Décisions
 - **13 déc. — Plusieurs livres dans un seul dépôt.** Premier livre : **Foufou** (`livres/foufou/`). Ajouter un livre plus tard : `py scripts/nouveau_livre.py "Prénom"`. Pas de 2ᵉ compte GitHub (interdit par GitHub) : tout est sur ton compte.
 - **13 déc. — Ajout depuis le site lui-même** (page « + Ajouter » : lien ou saisie rapide, photo du téléphone). Elle passe par GitHub en coulisse avec une **clé d'accès** collée une seule fois sur chaque téléphone ; tes proches n'ont pas besoin de compte GitHub.
+- **13 déc. — Accueil d'un livre = catégories ; recettes en ordre alphabétique dans chaque catégorie.**
 - **13 déc. — Couleurs : automne / bordeaux** (pas de crème ni de terracotta). Mode sombre : charbon + bordeaux + or.
 - **13 déc. — Photos gardées dans le dépôt** (`livres/<livre>/images/<slug>.jpg`, 1200 px max). Lien d'origine en secours si le téléchargement échoue.
 
@@ -105,4 +106,5 @@ Dépôt : https://github.com/Josephsaved/recettes (public)
 - **2026-12-13** — Mode sombre refait (le vieux rose n'allait pas) : fond charbon chaud, boutons bordeaux à texte blanc, liens et petits titres **or** (#e3b868).
 - **2026-12-13** — ✅ **Premier ajout réel par lien** : « Brownies moelleux » (Ricardo), importée avec sa photo et publiée.
 - **2026-12-13** — Retour : la recette n'était pas classée. Ajout du **classement automatique** : catégorie du site (« Desserts » → dessert, « Main Dish » → plat principal…) + catégorie déduite du titre (brownies → dessert + chocolat, poulet, pâtes, soupe…). Tes tags passent en premier. `scripts/classer.py` a classé les recettes existantes. 22 tests OK.
+- **2026-12-13** — Retour : **l'accueil du livre montre seulement les catégories** (Déjeuners, Entrées, Soupes, Salades, Plats principaux, Pâtes, Poulet, Bœuf, Porc, Poissons, Fruits de mer, Accompagnements, Pains, Sauces, Desserts, Boissons, Collations, Autres ; seulement celles qui ont des recettes). Dans une catégorie : recettes **par ordre alphabétique**, filtres par tags (chocolat, érable…). La recherche de l'accueil cherche dans toutes les recettes. Sur une recette, le retour mène à sa catégorie (« ‹ Desserts »).
 - **Prochaine étape :** essayer la saisie rapide avec une photo.

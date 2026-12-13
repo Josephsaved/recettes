@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block titre %}{{ r.titre }} · {{ livre.nom }}{% endblock %}
 {% block classe %}page-recette{% endblock %}
-{% block gauche %}<a class="retour" href="{{ base }}">Les recettes</a>{% endblock %}
+{% block gauche %}{% set c = r.categories[0] %}<a class="retour" href="{{ base }}categories/{{ c[2] }}.html">{{ c[1] }}</a>{% endblock %}
 {% block contenu %}
     <article class="recette" data-portions="{{ r.portions or '' }}">
       {% if r.image %}

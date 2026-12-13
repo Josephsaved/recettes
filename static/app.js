@@ -17,6 +17,7 @@ const sansAccents = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
   const puces = [...document.querySelectorAll(".puce")];
   const compteur = document.getElementById("compteur");
   const vide = document.getElementById("vide");
+  const categories = document.getElementById("categories");
   let tagActif = "";
 
   function filtrer() {
@@ -31,6 +32,14 @@ const sansAccents = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
     }
     compteur.textContent = `${n} recette${n > 1 ? "s" : ""}`;
     vide.hidden = n > 0;
+    // Accueil du livre : les catégories, sauf pendant une recherche
+    if (categories) {
+      const cherche = mots.length > 0;
+      categories.hidden = cherche;
+      grille.hidden = !cherche;
+      compteur.hidden = !cherche;
+      vide.hidden = !cherche || n > 0;
+    }
   }
 
   champ.addEventListener("input", filtrer);

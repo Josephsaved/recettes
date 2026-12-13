@@ -1,0 +1,25 @@
+{# Grille de cartes de recettes. `base` = chemin vers la racine du livre. #}
+{% macro cartes(recettes, base, cache=false) %}
+    <ul class="grille" id="grille"{% if cache %} hidden{% endif %}>
+      {% for r in recettes %}
+      <li class="carte" data-search="{{ r.recherche }}" data-tags="{{ r.tags | map('lower') | join('|') }}">
+        <a href="{{ base }}recettes/{{ r.slug }}.html">
+          <div class="carte__image">
+            {% if r.image %}
+            <img src="{{ r.image | chemin_image(base) }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+            {% else %}
+            <span class="carte__initiale" aria-hidden="true">{{ (r.titre or '?')[0] | upper }}</span>
+            {% endif %}
+          </div>
+          <div class="carte__texte">
+            <h2 class="carte__titre">{{ r.titre }}</h2>
+            <p class="carte__meta">
+              {% if r.temps.total %}<span>{{ r.temps.total | duree }}</span>{% endif %}
+              {% if r.site %}<span>{{ r.site }}</span>{% elif r.manuel %}<span>Maison</span>{% endif %}
+            </p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+{% endmacro %}

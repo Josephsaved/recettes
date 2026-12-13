@@ -36,6 +36,29 @@ DOSSIER_LIVRES = RACINE / "livres"
 DOSSIER_TEMPLATES = RACINE / "templates"
 DOSSIER_STATIC = RACINE / "static"
 
+# Catégories de la page d'accueil d'un livre, dans l'ordre d'affichage :
+# (tag qui place une recette dans la catégorie, nom affiché, adresse)
+CATEGORIES = [
+    ("déjeuner", "Déjeuners", "dejeuners"),
+    ("entrée", "Entrées", "entrees"),
+    ("soupe", "Soupes", "soupes"),
+    ("salade", "Salades", "salades"),
+    ("plat principal", "Plats principaux", "plats-principaux"),
+    ("pâtes", "Pâtes", "pates"),
+    ("poulet", "Poulet", "poulet"),
+    ("bœuf", "Bœuf", "boeuf"),
+    ("porc", "Porc", "porc"),
+    ("poisson", "Poissons", "poissons"),
+    ("fruits de mer", "Fruits de mer", "fruits-de-mer"),
+    ("accompagnement", "Accompagnements", "accompagnements"),
+    ("pain", "Pains", "pains"),
+    ("sauce", "Sauces", "sauces"),
+    ("dessert", "Desserts", "desserts"),
+    ("boisson", "Boissons", "boissons"),
+    ("collation", "Collations", "collations"),
+]
+AUTRES = (None, "Autres", "autres")
+
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
 
@@ -103,10 +126,25 @@ def charger_recettes(dossier: Path) -> list[dict]:
             morceaux += [g.get("groupe") or ""] + list(g.get("items") or [])
         r["recherche"] = sans_accents(" ".join(morceaux).lower())
         recettes.append(r)
-    # Plus récentes d'abord, puis par titre
+    # Ordre alphabétique (sans tenir compte des accents ni des majuscules)
     recettes.sort(key=lambda r: sans_accents((r.get("titre") or "").lower()))
-    recettes.sort(key=lambda r: r.get("ajoute_le") or "", reverse=True)
+    for r in recettes:
+        tags = {sans_accents(t.lower()) for t in r["tags"]}
+        r["categories"] = [c for c in CATEGORIES if sans_accents(c[0]) in tags] or [AUTRES]
     return recettes
+
+
+def grouper(recettes: list[dict]) -> list[dict]:
+    """Catégories non vides, dans l'ordre de CATEGORIES, « Autres » à la fin."""
+    groupes = []
+    for cat in CATEGORIES + [AUTRES]:
+        liste = [r for r in recettes if cat in r["categories"]]
+        if liste:
+            groupes.append({
+                "nom": cat[1], "slug": cat[2], "recettes": liste,
+                "couverture": next((r["image"] for r in liste if r.get("image")), None),
+            })
+    return groupes
 
 
 def charger_livres() -> list[dict]:
@@ -183,12 +221,24 @@ def construire(sortie: Path) -> None:
         (out / "manifest.webmanifest").write_text(manifest_livre(livre), encoding="utf-8")
 
         recettes = livre["recettes"]
-        tags = sorted({t for r in recettes for t in r["tags"]}, key=lambda t: sans_accents(t.lower()))
+        categories = grouper(recettes)
         commun = {"livre": livre, "repo": repo}
 
+        # Accueil du livre : les catégories (+ recherche dans toutes les recettes)
         page = env.get_template("index.html").render(
-            racine="../", base="", recettes=recettes, tags=tags, **commun)
+            racine="../", base="", recettes=recettes, categories=categories, **commun)
         (out / "index.html").write_text(page, encoding="utf-8")
+
+        # Une page par catégorie : recettes en ordre alphabétique
+        (out / "categories").mkdir()
+        noms_categories = {sans_accents(c[0]) for c in CATEGORIES}
+        for cat in categories:
+            tags = sorted({t for r in cat["recettes"] for t in r["tags"]
+                           if sans_accents(t.lower()) not in noms_categories},
+                          key=lambda t: sans_accents(t.lower()))
+            page = env.get_template("categorie.html").render(
+                racine="../../", base="../", cat=cat, recettes=cat["recettes"], tags=tags, **commun)
+            (out / "categories" / f"{cat['slug']}.html").write_text(page, encoding="utf-8")
 
         page = env.get_template("ajouter.html").render(racine="../", base="", **commun)
         (out / "ajouter.html").write_text(page, encoding="utf-8")

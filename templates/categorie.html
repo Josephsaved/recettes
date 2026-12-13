@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_cartes.html" import cartes %}
+{% block titre %}{{ cat.nom }} · {{ livre.nom }}{% endblock %}
+{% block classe %}page-categorie{% endblock %}
+{% block gauche %}<a class="retour" href="{{ base }}">Catégories</a>{% endblock %}
+{% block contenu %}
+    <h1 class="titre-livre">{{ cat.nom }}</h1>
+
+    <div class="recherche">
+      <input id="recherche" type="search" placeholder="Rechercher dans {{ cat.nom | lower }}…"
+             autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
+             aria-label="Rechercher une recette">
+    </div>
+
+    {% if tags %}
+    <div class="puces" role="group" aria-label="Filtrer par tag">
+      <button type="button" class="puce" data-tag="" aria-pressed="true">Toutes</button>
+      {% for t in tags %}
+      <button type="button" class="puce" data-tag="{{ t | lower }}" aria-pressed="false">{{ t }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <p class="compteur" id="compteur" aria-live="polite">{{ recettes | length }} recette{{ 's' if recettes | length > 1 }}</p>
+{{ cartes(recettes, base) }}
+    <p class="vide" id="vide" hidden>Aucune recette ne correspond.</p>
+{% endblock %}

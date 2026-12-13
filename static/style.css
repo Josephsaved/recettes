@@ -242,3 +242,8 @@ img { max-width: 100%; display: block; }
   color: var(--lien); font: 600 1rem var(--sans); text-decoration: none;
 }
 .retour::before { content: "‹"; font-size: 1.6rem; line-height: 1; margin-top: -3px; }
+
+/* ---------- Accueil du livre : catégories ---------- */
+.grille--categories, .page-accueil #grille { margin-top: 16px; }
+.page-accueil .compteur:not([hidden]) + .grille { margin-top: 0; }
+.carte--categorie .carte__titre { font-size: 1.15rem; }

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block titre %}Ajouter · {{ livre.nom }}{% endblock %}
 {% block classe %}page-ajouter{% endblock %}
-{% block gauche %}<a class="retour" href="{{ base or './' }}">Les recettes</a>{% endblock %}
+{% block gauche %}<a class="retour" href="{{ base or './' }}">Catégories</a>{% endblock %}
 {% block action %}{% endblock %}
 {% block contenu %}
     <div class="ajout" id="ajout" data-repo="{{ repo }}" data-livre="{{ livre.id }}">
