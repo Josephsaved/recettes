@@ -117,8 +117,8 @@ img { max-width: 100%; display: block; }
   color: inherit; text-decoration: none;
 }
 .carte a:active { transform: scale(.98); }
-.carte__image { aspect-ratio: 4 / 3; background: var(--surface-2); display: grid; place-items: center; }
-.carte__image img { width: 100%; height: 100%; object-fit: cover; }
+.carte__image { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface-2); display: grid; place-items: center; }
+.carte__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .carte__initiale { font: 600 3rem var(--serif); color: var(--lien); opacity: .85; }
 .carte__texte { padding: 10px 12px 12px; }
 .carte__titre { font-size: 1.05rem; }
