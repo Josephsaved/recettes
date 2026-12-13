@@ -3,7 +3,7 @@
 Référence : [brief-site-recettes.md](brief-site-recettes.md)
 Dernière mise à jour : 2026-12-13
 
-**Avancement global : 44 / 50 tâches (88 %)** — tout le code est écrit ; reste la mise en ligne.
+**Avancement global : 46 / 50 tâches (92 %)** — 🌐 en ligne : https://josephsaved.github.io/recettes/foufou/
 
 Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 
@@ -80,9 +80,10 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 - [x] Rendu mobile 390 px clair/sombre (accueil des livres, livre, recette, page Ajouter)
 - [x] Mise à l'échelle des portions : 13/13 (`tests/echelle.html`)
 
-## 8. Mise en ligne — 0/6
-- [ ] Créer le dépôt GitHub et pousser le code
-- [ ] Settings → Pages → Source : **GitHub Actions**
+## 8. Mise en ligne — 2/6
+Dépôt : https://github.com/Josephsaved/recettes (public)
+- [x] Créer le dépôt GitHub et pousser le code (commits signés avec l'adresse « noreply » de GitHub, pas ton courriel)
+- [x] Settings → Pages → Source : **GitHub Actions** — 1ʳᵉ publication réussie (27 s)
 - [ ] Créer la **clé d'accès** (token fine-grained : ce dépôt seulement, Issues + Contents en écriture)
 - [ ] Premier ajout réel depuis le site (lien + saisie rapide avec photo)
 - [ ] Sur iPhone : Safari → Partager → **Sur l'écran d'accueil** ; vérifier « Écran allumé »
@@ -96,4 +97,5 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 - **2026-12-13** — Sections 4 et 5 : génération du site, gabarits, style, JS, icônes. Testé à 390 px clair/sombre.
 - **2026-12-13** — Section 2 : import par lien avec photo gardée. Testé hors ligne et sur Allrecipes.
 - **2026-12-13** — Nouvelle orientation : plusieurs livres (Foufou en premier) + ajout depuis le site. Recettes déplacées dans `livres/foufou/`. Sections 3, 5 bis, 6 et 7 faites : saisie rapide, page « Ajouter », formulaires et workflows GitHub, 19 tests automatiques OK, YAML validé.
-- **Prochaine étape :** section 8, la mise en ligne (je peux préparer git et créer le dépôt avec toi).
+- **2026-12-13** — Mise en ligne : dépôt `Josephsaved/recettes` créé, Pages en mode GitHub Actions, code poussé, site publié et vérifié.
+- **Prochaine étape :** créer la clé d'accès (à faire par toi), puis premier ajout réel depuis le site.
