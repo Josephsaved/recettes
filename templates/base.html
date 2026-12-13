@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block titre %}{{ livre.titre if livre else 'Livres de recettes' }}{% endblock %}</title>
-  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101513" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -24,8 +24,8 @@
 <body class="{% block classe %}{% endblock %}">
   <header class="entete">
     {% if livre %}
-    <a class="entete__titre" href="{{ base or './' }}">{{ livre.nom }}</a>
-    {% block action %}<a class="bouton bouton--plein" href="{{ base }}ajouter.html">+ Ajouter</a>{% endblock %}
+    {% block gauche %}<a class="entete__titre" href="{{ base or './' }}">{{ livre.nom }}</a>{% endblock %}
+    {% block action %}<a class="bouton bouton--plein" href="{{ base }}ajouter.html">+ Ajouter une recette</a>{% endblock %}
     {% else %}
     <span class="entete__titre">Livres de recettes</span>
     {% endif %}

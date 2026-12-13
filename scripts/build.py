@@ -133,8 +133,8 @@ def manifest_livre(livre: dict) -> str:
         "start_url": "./",
         "scope": "./",
         "display": "standalone",
-        "background_color": "#faf7f2",
-        "theme_color": "#faf7f2",
+        "background_color": "#f4f6f5",
+        "theme_color": "#f4f6f5",
         "icons": [
             {"src": "../static/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
             {"src": "../static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
