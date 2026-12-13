@@ -3,7 +3,7 @@
 Référence : [brief-site-recettes.md](brief-site-recettes.md)
 Dernière mise à jour : 2026-12-13
 
-**Avancement global : 46 / 50 tâches (92 %)** — 🌐 en ligne : https://josephsaved.github.io/recettes/foufou/
+**Avancement global : 47 / 50 tâches (94 %)** — 🌐 en ligne : https://josephsaved.github.io/recettes/foufou/
 
 Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 
@@ -80,11 +80,11 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 - [x] Rendu mobile 390 px clair/sombre (accueil des livres, livre, recette, page Ajouter)
 - [x] Mise à l'échelle des portions : 13/13 (`tests/echelle.html`)
 
-## 8. Mise en ligne — 2/6
+## 8. Mise en ligne — 3/6
 Dépôt : https://github.com/Josephsaved/recettes (public)
 - [x] Créer le dépôt GitHub et pousser le code (commits signés avec l'adresse « noreply » de GitHub, pas ton courriel)
 - [x] Settings → Pages → Source : **GitHub Actions** — 1ʳᵉ publication réussie (27 s)
-- [ ] Créer la **clé d'accès** (token fine-grained : ce dépôt seulement, Issues + Contents en écriture)
+- [x] Créer la **clé d'accès** (token fine-grained : ce dépôt seulement, Issues + Contents en écriture)
 - [ ] Premier ajout réel depuis le site (lien + saisie rapide avec photo)
 - [ ] Sur iPhone : Safari → Partager → **Sur l'écran d'accueil** ; vérifier « Écran allumé »
 - [ ] Donner l'adresse du livre + la clé à Foufou
@@ -98,4 +98,6 @@ Dépôt : https://github.com/Josephsaved/recettes (public)
 - **2026-12-13** — Section 2 : import par lien avec photo gardée. Testé hors ligne et sur Allrecipes.
 - **2026-12-13** — Nouvelle orientation : plusieurs livres (Foufou en premier) + ajout depuis le site. Recettes déplacées dans `livres/foufou/`. Sections 3, 5 bis, 6 et 7 faites : saisie rapide, page « Ajouter », formulaires et workflows GitHub, 19 tests automatiques OK, YAML validé.
 - **2026-12-13** — Mise en ligne : dépôt `Josephsaved/recettes` créé, Pages en mode GitHub Actions, code poussé, site publié et vérifié.
-- **Prochaine étape :** créer la clé d'accès (à faire par toi), puis premier ajout réel depuis le site.
+- **2026-12-13** — Clé d'accès créée par toi et validée (enregistrée dans Chrome sur le PC).
+- **2026-12-13** — Retours : palette **vert sauge + gris** (au lieu du crème/terracotta), bouton « + Ajouter une recette », lien « ‹ Les recettes » pour revenir. Les fichiers de style ont maintenant un numéro de version, pour que les téléphones ne gardent plus l'ancienne version en cache.
+- **Prochaine étape :** premier ajout réel depuis le site (lien, puis saisie rapide avec photo).
