@@ -76,7 +76,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 
 ## 7. Tests — 5/5 ✅
 - [x] Import hors ligne (`tests/page-recette.html`)
-- [x] Parseur de saisie rapide — `py -m unittest discover -s tests` : **19/19 OK**
+- [x] Parseur de saisie rapide + classement — `py -m unittest discover -s tests` : **22/22 OK**
 - [x] Doublons
 - [x] Rendu mobile 390 px clair/sombre (accueil des livres, livre, recette, page Ajouter)
 - [x] Mise à l'échelle des portions : 13/13 (`tests/echelle.html`)
@@ -86,7 +86,7 @@ Dépôt : https://github.com/Josephsaved/recettes (public)
 - [x] Créer le dépôt GitHub et pousser le code (commits signés avec l'adresse « noreply » de GitHub, pas ton courriel)
 - [x] Settings → Pages → Source : **GitHub Actions** — 1ʳᵉ publication réussie (27 s)
 - [x] Créer la **clé d'accès** (token fine-grained : ce dépôt seulement, Issues + Contents en écriture)
-- [ ] Premier ajout réel depuis le site (lien + saisie rapide avec photo)
+- [~] Premier ajout réel depuis le site : lien ✅ (Ricardo), saisie rapide avec photo à essayer
 - [ ] Sur iPhone : Safari → Partager → **Sur l'écran d'accueil** ; vérifier « Écran allumé »
 - [ ] Donner l'adresse du livre + la clé à Foufou
 
@@ -103,4 +103,6 @@ Dépôt : https://github.com/Josephsaved/recettes (public)
 - **2026-12-13** — Retours : palette **vert sauge + gris** (au lieu du crème/terracotta), bouton « + Ajouter une recette », lien « ‹ Les recettes » pour revenir. Les fichiers de style ont maintenant un numéro de version, pour que les téléphones ne gardent plus l'ancienne version en cache.
 - **2026-12-13** — Palette changée pour une palette **automne : bordeaux** (#7b1e2e), surlignage moutarde, gris chauds rosés ; vieux rose en mode sombre. Icône bordeaux.
 - **2026-12-13** — Mode sombre refait (le vieux rose n'allait pas) : fond charbon chaud, boutons bordeaux à texte blanc, liens et petits titres **or** (#e3b868).
-- **Prochaine étape :** premier ajout réel depuis le site (lien, puis saisie rapide avec photo).
+- **2026-12-13** — ✅ **Premier ajout réel par lien** : « Brownies moelleux » (Ricardo), importée avec sa photo et publiée.
+- **2026-12-13** — Retour : la recette n'était pas classée. Ajout du **classement automatique** : catégorie du site (« Desserts » → dessert, « Main Dish » → plat principal…) + catégorie déduite du titre (brownies → dessert + chocolat, poulet, pâtes, soupe…). Tes tags passent en premier. `scripts/classer.py` a classé les recettes existantes. 22 tests OK.
+- **Prochaine étape :** essayer la saisie rapide avec une photo.

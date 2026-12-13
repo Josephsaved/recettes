@@ -94,6 +94,28 @@ class TestParseur(unittest.TestCase):
         self.assertEqual(a, b)
 
 
+class TestClassement(unittest.TestCase):
+    def test_categorie_du_site(self):
+        self.assertEqual(imp.classer("Brownies moelleux", "Desserts",
+                                     None, ["recette de brownies", "dessert au chocolat"]),
+                         ["dessert", "chocolat"])
+        tags = imp.classer("Chicken Pot Pie", "Main Dish")
+        self.assertEqual(tags[0], "plat principal")
+        self.assertIn("poulet", tags)
+
+    def test_deduit_du_titre(self):
+        self.assertEqual(imp.classer("Best Chocolate Chip Cookies"), ["dessert", "chocolat"])
+        self.assertEqual(imp.classer("Soupe aux pois"), ["soupe"])
+        self.assertEqual(imp.classer("Spaghetti bolognaise"), ["pâtes"])
+        self.assertEqual(imp.classer("Pâté chinois"), ["bœuf"])
+        self.assertEqual(imp.classer("Saumon à l'érable"), ["poisson", "érable"])
+        self.assertEqual(imp.classer("Ma recette mystère"), [])
+
+    def test_fusion(self):
+        self.assertEqual(imp.fusionner_tags(["Dessert", "famille"], ["dessert", "chocolat"]),
+                         ["Dessert", "famille", "chocolat"])
+
+
 class TestSaisie(AvecLivreTemporaire):
     def test_saisie_complete(self):
         livre, slug, r = imp.importer_demande(corps(**{
@@ -111,7 +133,7 @@ class TestSaisie(AvecLivreTemporaire):
         self.assertEqual(r["temps"], {"prep": 20, "cuisson": 60, "total": 80})
         self.assertEqual(r["ingredients"][1], {"groupe": "Garniture", "items": ["1 tasse de cassonade", "1/2 tasse de crème"]})
         self.assertEqual(r["etapes"], ["Préchauffer le four.", "Mélanger.", "Cuire."])
-        self.assertEqual(r["tags"], ["dessert", "famille"])
+        self.assertEqual(r["tags"], ["dessert", "famille"])  # « tarte » → dessert, déjà là
         self.assertEqual(r["site"], "youtube.com")
         self.assertTrue(r["manuel"])
         self.assertIsNone(r["image"])

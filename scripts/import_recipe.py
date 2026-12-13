@@ -133,6 +133,104 @@ def lire_tags(texte: str | None) -> list[str]:
     return tags
 
 
+# ---------------------------------------------------------------------------
+# Classement automatique (tags)
+# ---------------------------------------------------------------------------
+def _simple(texte: str) -> str:
+    """Minuscules, sans accents, œ → oe."""
+    texte = texte.lower().replace("œ", "oe").replace("æ", "ae")
+    return unicodedata.normalize("NFKD", texte).encode("ascii", "ignore").decode()
+
+
+# Catégorie fournie par le site (schema.org recipeCategory) → tag
+CATEGORIES_SITE = {
+    "dessert": "dessert", "desserts": "dessert", "patisserie": "dessert", "patisseries": "dessert",
+    "biscuits": "dessert", "gateaux": "dessert", "cakes": "dessert", "cookies": "dessert", "pies": "dessert",
+    "plat principal": "plat principal", "plats principaux": "plat principal", "main dish": "plat principal",
+    "main course": "plat principal", "main": "plat principal", "dinner": "plat principal", "souper": "plat principal",
+    "entree": "entrée", "entrees": "entrée", "appetizer": "entrée", "appetizers": "entrée", "hors d'oeuvre": "entrée",
+    "starter": "entrée", "bouchees": "entrée",
+    "accompagnement": "accompagnement", "accompagnements": "accompagnement", "side dish": "accompagnement",
+    "side": "accompagnement", "sides": "accompagnement",
+    "soupe": "soupe", "soupes": "soupe", "soup": "soupe", "soups": "soupe", "potages": "soupe",
+    "salade": "salade", "salades": "salade", "salad": "salade", "salads": "salade",
+    "dejeuner": "déjeuner", "dejeuners": "déjeuner", "brunch": "déjeuner", "breakfast": "déjeuner",
+    "dejeuners et brunchs": "déjeuner", "dejeuners-brunch": "déjeuner",
+    "boisson": "boisson", "boissons": "boisson", "drink": "boisson", "drinks": "boisson", "cocktails": "boisson",
+    "collation": "collation", "collations": "collation", "snack": "collation", "snacks": "collation",
+    "pain": "pain", "pains": "pain", "bread": "pain", "breads": "pain",
+    "sauce": "sauce", "sauces": "sauce", "condiments": "sauce",
+}
+
+# Mots du titre → tag (quand le site ne donne rien, ou en plus)
+MOTS_TITRE = [
+    ("dessert", r"gateaux?|tartes?|brownies?|biscuits?|cookies?|muffins?|pouding|poudings|mousse|carres?|"
+                r"sucre a la creme|cupcakes?|cheesecakes?|fudge|cakes?|pies?|crumble|croustade|beignes?|"
+                r"donuts?|macarons?|tiramisu|creme brulee|blondies?|sablees?|dessert"),
+    ("soupe", r"soupes?|potages?|veloutes?|chaudrees?|soups?|chowder|bouillon|ramen|pho|minestrone"),
+    ("salade", r"salades?|salads?|taboule|coleslaw"),
+    ("pâtes", r"pates|spaghettis?|lasagnes?|macaronis?|penne|linguines?|fettuccines?|pasta|raviolis?|"
+              r"gnocchis?|tortellinis?|rigatonis?|orzo|nouilles|noodles"),
+    ("poulet", r"poulets?|chicken|volailles?|dindes?|turkey"),
+    ("bœuf", r"boeuf|beef|steaks?|burgers?|hamburgers?|bavette|surlonge|pate chinois|chili"),
+    ("porc", r"porc|pork|jambon|ham|bacon|cotelettes?|filet mignon de porc|saucisses?|sausages?"),
+    ("poisson", r"poissons?|saumon|salmon|truite|morue|thon|tuna|fish|tilapia|aiglefin|flétan|fletan|sole"),
+    ("fruits de mer", r"crevettes?|shrimps?|homard|lobster|petoncles?|moules|mussels|crabe|crab|calmars?"),
+    ("déjeuner", r"crepes?|gaufres?|pancakes?|omelettes?|waffles?|pain dore|french toast|gruau|oatmeal|granola"),
+    ("pain", r"pains?|bread|brioches?|focaccia|bagels?|baguettes?"),
+    ("chocolat", r"chocolats?|chocolate|brownies?|cacao"),
+    ("érable", r"erable|maple"),
+]
+
+
+def classer(titre: str | None, categorie=None, cuisine=None, mots_cles=None) -> list[str]:
+    """Tags tirés de la catégorie du site, de la cuisine, de mots-clés courts et du titre."""
+    tags: list[str] = []
+
+    def ajouter(t):
+        if t and t not in tags:
+            tags.append(t)
+
+    def morceaux(valeur):
+        if not valeur:
+            return []
+        if isinstance(valeur, str):
+            valeur = re.split(r"[,;/|]", valeur)
+        return [v.strip() for v in valeur if isinstance(v, str) and v.strip()]
+
+    for c in morceaux(categorie):
+        cle = _simple(c)
+        if cle in CATEGORIES_SITE:
+            ajouter(CATEGORIES_SITE[cle])
+        elif len(cle.split()) <= 3 and not re.search(r"recette|recipe", cle):
+            ajouter(c.strip().lower())
+    for c in morceaux(cuisine):
+        cle = _simple(c)
+        if len(cle.split()) <= 2 and cle not in {"american", "americaine", "canadian"}:
+            ajouter(c.strip().lower())
+    for c in morceaux(mots_cles):
+        cle = _simple(c)
+        if cle in CATEGORIES_SITE:
+            ajouter(CATEGORIES_SITE[cle])
+    titre_simple = _simple(titre or "")
+    for tag, motif in MOTS_TITRE:
+        if re.search(rf"\b(?:{motif})\b", titre_simple):
+            ajouter(tag)
+    return tags[:5]
+
+
+def fusionner_tags(*listes) -> list[str]:
+    tags: list[str] = []
+    vus: set[str] = set()
+    for liste in listes:
+        for t in liste or []:
+            cle = _simple(t)
+            if t and cle not in vus:
+                vus.add(cle)
+                tags.append(t)
+    return tags
+
+
 def enregistrer(livre: Path, recette: dict, slug: str) -> Path:
     (livre / "recettes").mkdir(parents=True, exist_ok=True)
     chemin = livre / "recettes" / f"{slug}.json"
@@ -295,7 +393,8 @@ def importer_lien(livre: Path, url: str, html: str | None = None, tags: list[str
         "temps": {"prep": prep, "cuisson": cuisson, "total": total},
         "ingredients": ingredients,
         "etapes": etapes,
-        "tags": tags or [],
+        "tags": fusionner_tags(tags, classer(titre, _champ(s, "category"), _champ(s, "cuisine"),
+                                             _champ(s, "keywords"))),
         "notes": notes or None,
         "manuel": False,
         "ajoute_le": date.today().isoformat(),
@@ -424,7 +523,7 @@ def importer_saisie(livre: Path, s: dict[str, str]) -> tuple[str, dict]:
                   "total": (prep or 0) + (cuisson or 0) if (prep or cuisson) else None},
         "ingredients": ingredients,
         "etapes": etapes,
-        "tags": lire_tags(s.get("tags")),
+        "tags": fusionner_tags(lire_tags(s.get("tags")), classer(titre)),
         "notes": s.get("notes") or None,
         "manuel": True,
         "ajoute_le": date.today().isoformat(),
