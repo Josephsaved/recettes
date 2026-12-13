@@ -8,6 +8,7 @@
   --bordure: #e2d3d1;
   --accent: #7b1e2e;
   --accent-texte: #ffffff;
+  --lien: #7b1e2e;
   --surlignage: #f7e2a1;
   --ombre: 0 1px 2px rgb(60 20 25 / .06), 0 4px 14px rgb(60 20 25 / .07);
   --rayon: 14px;
@@ -17,15 +18,16 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --fond: #161012;
-    --surface: #20181a;
-    --surface-2: #2b2023;
-    --texte: #f0e6e4;
-    --texte-doux: #b3a1a2;
-    --bordure: #3a2a2e;
-    --accent: #df7e8b;
-    --accent-texte: #1a0f11;
-    --surlignage: #4a3912;
+    --fond: #1a1716;
+    --surface: #242020;
+    --surface-2: #2e2928;
+    --texte: #efe8e4;
+    --texte-doux: #ab9f9a;
+    --bordure: #3a3331;
+    --accent: #8e2a3b;
+    --accent-texte: #ffffff;
+    --lien: #e3b868;
+    --surlignage: #3f3418;
     --ombre: none;
   }
 }
@@ -41,7 +43,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; }
-a { color: var(--accent); }
+a { color: var(--lien); }
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 
@@ -87,7 +89,7 @@ img { max-width: 100%; display: block; }
   font: 17px var(--sans); /* 17px+ : pas de zoom auto sur iOS */
   -webkit-appearance: none; appearance: none;
 }
-.recherche input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.recherche input:focus { outline: 2px solid var(--lien); outline-offset: 1px; }
 
 .puces {
   display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px;
@@ -117,7 +119,7 @@ img { max-width: 100%; display: block; }
 .carte a:active { transform: scale(.98); }
 .carte__image { aspect-ratio: 4 / 3; background: var(--surface-2); display: grid; place-items: center; }
 .carte__image img { width: 100%; height: 100%; object-fit: cover; }
-.carte__initiale { font: 600 3rem var(--serif); color: var(--accent); opacity: .8; }
+.carte__initiale { font: 600 3rem var(--serif); color: var(--lien); opacity: .85; }
 .carte__texte { padding: 10px 12px 12px; }
 .carte__titre { font-size: 1.05rem; }
 .carte__meta { margin: 4px 0 0; color: var(--texte-doux); font-size: .82rem; }
@@ -150,7 +152,7 @@ img { max-width: 100%; display: block; }
 
 .section { margin-top: 28px; }
 .section h2 { font-size: 1.4rem; margin-bottom: 8px; }
-.section h3 { font: 600 .85rem var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 16px 0 4px; }
+.section h3 { font: 600 .85rem var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--lien); margin: 16px 0 4px; }
 
 .ingredients { list-style: none; margin: 0; padding: 0; }
 .ingredients li { border-bottom: 1px solid var(--bordure); }
@@ -172,7 +174,7 @@ img { max-width: 100%; display: block; }
 }
 .etapes li.courante { background: var(--surlignage); }
 .etapes li.courante::before { background: var(--accent); color: var(--accent-texte); }
-.etapes li:focus-visible { outline: 2px solid var(--accent); }
+.etapes li:focus-visible { outline: 2px solid var(--lien); }
 
 .notes p { margin: 0; padding: 12px 14px; background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; }
 
@@ -222,7 +224,7 @@ img { max-width: 100%; display: block; }
 }
 .formulaire input[type="file"] { padding: 8px; font-size: 15px; }
 .formulaire textarea { resize: vertical; }
-.formulaire input:focus, .formulaire textarea:focus, .cle input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.formulaire input:focus, .formulaire textarea:focus, .cle input:focus { outline: 2px solid var(--lien); outline-offset: 1px; }
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .bouton--large { width: 100%; min-height: 48px; font-size: 1.05rem; margin-top: 4px; }
 
@@ -237,6 +239,6 @@ img { max-width: 100%; display: block; }
 /* ---------- Retour ---------- */
 .retour {
   display: inline-flex; align-items: center; gap: 4px; min-height: 40px;
-  color: var(--accent); font: 600 1rem var(--sans); text-decoration: none;
+  color: var(--lien); font: 600 1rem var(--sans); text-decoration: none;
 }
 .retour::before { content: "‹"; font-size: 1.6rem; line-height: 1; margin-top: -3px; }

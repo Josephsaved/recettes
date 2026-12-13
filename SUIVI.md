@@ -10,7 +10,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 ### 📌 Décisions
 - **13 déc. — Plusieurs livres dans un seul dépôt.** Premier livre : **Foufou** (`livres/foufou/`). Ajouter un livre plus tard : `py scripts/nouveau_livre.py "Prénom"`. Pas de 2ᵉ compte GitHub (interdit par GitHub) : tout est sur ton compte.
 - **13 déc. — Ajout depuis le site lui-même** (page « + Ajouter » : lien ou saisie rapide, photo du téléphone). Elle passe par GitHub en coulisse avec une **clé d'accès** collée une seule fois sur chaque téléphone ; tes proches n'ont pas besoin de compte GitHub.
-- **13 déc. — Couleurs : automne / bordeaux** (pas de crème ni de terracotta).
+- **13 déc. — Couleurs : automne / bordeaux** (pas de crème ni de terracotta). Mode sombre : charbon + bordeaux + or.
 - **13 déc. — Photos gardées dans le dépôt** (`livres/<livre>/images/<slug>.jpg`, 1200 px max). Lien d'origine en secours si le téléchargement échoue.
 
 ### ⚠️ Points d'attention
@@ -102,4 +102,5 @@ Dépôt : https://github.com/Josephsaved/recettes (public)
 - **2026-12-13** — Clé d'accès créée par toi et validée (enregistrée dans Chrome sur le PC).
 - **2026-12-13** — Retours : palette **vert sauge + gris** (au lieu du crème/terracotta), bouton « + Ajouter une recette », lien « ‹ Les recettes » pour revenir. Les fichiers de style ont maintenant un numéro de version, pour que les téléphones ne gardent plus l'ancienne version en cache.
 - **2026-12-13** — Palette changée pour une palette **automne : bordeaux** (#7b1e2e), surlignage moutarde, gris chauds rosés ; vieux rose en mode sombre. Icône bordeaux.
+- **2026-12-13** — Mode sombre refait (le vieux rose n'allait pas) : fond charbon chaud, boutons bordeaux à texte blanc, liens et petits titres **or** (#e3b868).
 - **Prochaine étape :** premier ajout réel depuis le site (lien, puis saisie rapide avec photo).
