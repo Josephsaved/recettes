@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block titre %}Ajouter · {{ livre.nom }}{% endblock %}
+{% block classe %}page-ajouter{% endblock %}
+{% block action %}<a class="bouton" href="{{ base or './' }}">Annuler</a>{% endblock %}
+{% block contenu %}
+    <div class="ajout" id="ajout" data-repo="{{ repo }}" data-livre="{{ livre.id }}">
+      <h1 class="titre-livre">Ajouter une recette</h1>
+
+      {% if not repo %}
+      <p class="avis">L'ajout fonctionnera une fois le site en ligne sur GitHub. En local, utilise
+        <code>py scripts/import_recipe.py "LIEN" --livre {{ livre.id }}</code>.</p>
+      {% endif %}
+
+      <details class="cle" id="cle">
+        <summary>Clé d'accès <span id="cle-etat"></span></summary>
+        <p>À faire une seule fois sur ce téléphone : colle la clé GitHub qu'on t'a donnée.
+          Elle reste enregistrée sur cet appareil seulement.</p>
+        <input type="password" id="cle-valeur" placeholder="github_pat_…" autocomplete="off"
+               autocapitalize="off" spellcheck="false">
+        <div class="ligne-boutons">
+          <button type="button" class="bouton bouton--plein" id="cle-enregistrer">Enregistrer</button>
+          <button type="button" class="bouton" id="cle-oublier">Oublier</button>
+        </div>
+        <p class="message" id="cle-message" role="status"></p>
+      </details>
+
+      <div class="onglets" role="tablist">
+        <button type="button" role="tab" class="onglet" data-onglet="lien" aria-selected="true">Par lien</button>
+        <button type="button" role="tab" class="onglet" data-onglet="saisie" aria-selected="false">Saisie rapide</button>
+      </div>
+
+      <form id="form-lien" class="formulaire" data-mode="lien" novalidate>
+        <label>Lien de la recette
+          <input type="url" name="lien" required placeholder="https://…" inputmode="url" autocapitalize="off">
+        </label>
+        <label>Tags <small>(séparés par des virgules)</small>
+          <input type="text" name="tags" placeholder="souper, rapide">
+        </label>
+        <label>Notes perso
+          <textarea name="notes" rows="2"></textarea>
+        </label>
+        <button type="submit" class="bouton bouton--plein bouton--large">Importer la recette</button>
+      </form>
+
+      <form id="form-saisie" class="formulaire" data-mode="saisie" hidden novalidate>
+        <label>Titre
+          <input type="text" name="titre" required autocapitalize="sentences">
+        </label>
+        <div class="trio">
+          <label>Portions <input type="number" name="portions" inputmode="numeric" min="1"></label>
+          <label>Prépa <small>(min)</small> <input type="text" name="preparation" inputmode="text" placeholder="15"></label>
+          <label>Cuisson <small>(min)</small> <input type="text" name="cuisson" inputmode="text" placeholder="1h30"></label>
+        </div>
+        <label>Ingrédients <small>(un par ligne ; « Sauce : » pour un groupe)</small>
+          <textarea name="ingredients" rows="7" required placeholder="400 g de pâtes&#10;Sauce :&#10;250 ml de crème"></textarea>
+        </label>
+        <label>Étapes <small>(une par ligne)</small>
+          <textarea name="etapes" rows="7" required></textarea>
+        </label>
+        <label>Photo <small>(optionnelle)</small>
+          <input type="file" name="photo" accept="image/*">
+        </label>
+        <label>Source <small>(lien vidéo, optionnel)</small>
+          <input type="url" name="source" inputmode="url" autocapitalize="off">
+        </label>
+        <label>Tags <small>(séparés par des virgules)</small>
+          <input type="text" name="tags" placeholder="dessert, famille">
+        </label>
+        <label>Notes perso
+          <textarea name="notes" rows="2"></textarea>
+        </label>
+        <button type="submit" class="bouton bouton--plein bouton--large">Ajouter la recette</button>
+      </form>
+
+      <div class="suivi" id="suivi" hidden role="status" aria-live="polite">
+        <p id="suivi-texte"></p>
+        <p id="suivi-lien"></p>
+      </div>
+    </div>
+{% endblock %}
+{% block scripts %}<script src="{{ racine }}static/ajouter.js" defer></script>{% endblock %}

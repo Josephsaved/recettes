@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block titre %}{{ r.titre }} · {{ livre.nom }}{% endblock %}
+{% block classe %}page-recette{% endblock %}
+{% block contenu %}
+    <article class="recette" data-portions="{{ r.portions or '' }}">
+      {% if r.image %}
+      <img class="recette__image" src="{{ r.image | chemin_image(base) }}" alt="" referrerpolicy="no-referrer">
+      {% endif %}
+
+      <h1 class="recette__titre">{{ r.titre }}</h1>
+      {% if r.description %}<p class="recette__description">{{ r.description }}</p>{% endif %}
+
+      {% if r.temps.prep or r.temps.cuisson or r.temps.total %}
+      <dl class="temps">
+        {% if r.temps.prep %}<div><dt>Préparation</dt><dd>{{ r.temps.prep | duree }}</dd></div>{% endif %}
+        {% if r.temps.cuisson %}<div><dt>Cuisson</dt><dd>{{ r.temps.cuisson | duree }}</dd></div>{% endif %}
+        {% if r.temps.total %}<div><dt>Total</dt><dd>{{ r.temps.total | duree }}</dd></div>{% endif %}
+      </dl>
+      {% endif %}
+
+      {% if r.tags %}
+      <ul class="tags">{% for t in r.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      <div class="outils">
+        {% if r.portions %}
+        <div class="portions" role="group" aria-label="Portions">
+          <button type="button" class="bouton bouton--rond" data-portions="-1" aria-label="Moins de portions">−</button>
+          <span><strong id="nb-portions">{{ r.portions }}</strong> portion{{ 's' if r.portions > 1 }}</span>
+          <button type="button" class="bouton bouton--rond" data-portions="+1" aria-label="Plus de portions">+</button>
+        </div>
+        {% elif r.rendement %}
+        <p class="rendement">{{ r.rendement }}</p>
+        {% endif %}
+        <button type="button" class="bouton" id="ecran" hidden aria-pressed="false">Écran allumé</button>
+      </div>
+
+      <section class="section">
+        <h2>Ingrédients</h2>
+        {% for g in r.ingredients %}
+        {% if g.groupe %}<h3>{{ g.groupe }}</h3>{% endif %}
+        <ul class="ingredients">
+          {% for item in g["items"] %}
+          <li><label><input type="checkbox"><span class="ingredient" data-orig="{{ item }}">{{ item }}</span></label></li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+      </section>
+
+      <section class="section">
+        <h2>Étapes</h2>
+        <ol class="etapes">
+          {% for e in r.etapes %}
+          <li tabindex="0">{{ e }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      {% if r.notes %}
+      <section class="section notes">
+        <h2>Notes</h2>
+        <p>{{ r.notes }}</p>
+      </section>
+      {% endif %}
+
+      <footer class="recette__pied">
+        {% if r.source %}<p>Source : <a href="{{ r.source }}" rel="noopener noreferrer">{{ r.site or r.source }}</a></p>{% endif %}
+        {% if r.auteur %}<p>Auteur : {{ r.auteur }}</p>{% endif %}
+        {% if r.ajoute_le %}<p>Ajoutée le {{ r.ajoute_le | date_fr }}</p>{% endif %}
+      </footer>
+    </article>
+{% endblock %}

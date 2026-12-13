@@ -1,0 +1,63 @@
+name: Saisie rapide
+description: Tape les ingrédients et les étapes (recette de famille, vidéo…), le robot met le tout au format.
+title: "Recette : "
+labels: ["recette"]
+body:
+  - type: input
+    id: titre
+    attributes:
+      label: Titre
+    validations:
+      required: true
+  - type: input
+    id: livre
+    attributes:
+      label: Livre
+      description: Identifiant du livre (ex. foufou). Laisse vide s'il n'y a qu'un livre.
+  - type: input
+    id: portions
+    attributes:
+      label: Portions
+  - type: input
+    id: preparation
+    attributes:
+      label: Préparation (min)
+      placeholder: "15, 1h30…"
+  - type: input
+    id: cuisson
+    attributes:
+      label: Cuisson (min)
+      placeholder: "45 min, 2h…"
+  - type: textarea
+    id: ingredients
+    attributes:
+      label: Ingrédients
+      description: "Un par ligne. Une ligne qui finit par « : » ouvre un groupe (ex. « Sauce : »)."
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes
+      description: Une par ligne.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Lien de la vidéo ou de l'origine (optionnel).
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Glisse ou joins une photo ici (optionnel).
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      placeholder: dessert, famille
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

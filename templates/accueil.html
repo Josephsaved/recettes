@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block classe %}page-livres{% endblock %}
+{% block contenu %}
+    {% if livres %}
+    <ul class="grille grille--livres">
+      {% for l in livres %}
+      <li class="carte">
+        <a href="{{ l.id }}/">
+          <div class="carte__image">
+            {% if l.couverture %}
+            <img src="{{ l.couverture | chemin_image(l.id ~ '/') }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+            {% else %}
+            <span class="carte__initiale" aria-hidden="true">{{ l.nom[0] | upper }}</span>
+            {% endif %}
+          </div>
+          <div class="carte__texte">
+            <h2 class="carte__titre">{{ l.titre }}</h2>
+            <p class="carte__meta"><span>{{ l.recettes | length }} recette{{ 's' if l.recettes | length > 1 }}</span></p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="vide">Aucun livre pour l'instant.</p>
+    {% endif %}
+{% endblock %}

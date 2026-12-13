@@ -1,0 +1,235 @@
+/* ---------- Couleurs (clair / sombre automatique) ---------- */
+:root {
+  --fond: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f1ebe2;
+  --texte: #2a2520;
+  --texte-doux: #6f655b;
+  --bordure: #e4dbcf;
+  --accent: #b5532a;
+  --accent-texte: #ffffff;
+  --surlignage: #fbe9c6;
+  --ombre: 0 1px 2px rgb(60 40 20 / .06), 0 4px 14px rgb(60 40 20 / .06);
+  --rayon: 14px;
+  --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #1c1a17;
+    --surface: #26231f;
+    --surface-2: #302c27;
+    --texte: #ede7de;
+    --texte-doux: #a99f93;
+    --bordure: #3a352f;
+    --accent: #e08a5f;
+    --accent-texte: #1c1a17;
+    --surlignage: #4a3b22;
+    --ombre: none;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 17px/1.5 var(--sans);
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; }
+a { color: var(--accent); }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+/* ---------- En-tête ---------- */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+           10px calc(16px + env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--fond) 85%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--bordure);
+}
+.entete__titre {
+  font: 600 1.3rem var(--serif);
+  color: var(--texte); text-decoration: none;
+}
+.contenu {
+  max-width: 980px; margin: 0 auto;
+  padding: 16px calc(16px + env(safe-area-inset-right))
+           calc(32px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 0 16px;
+  border: 1px solid var(--bordure); border-radius: 999px;
+  background: var(--surface); color: var(--texte);
+  font: 500 .95rem var(--sans); text-decoration: none; cursor: pointer;
+}
+.bouton--plein { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
+.bouton--rond { width: 40px; padding: 0; font-size: 1.3rem; }
+.bouton[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
+.bouton:disabled { opacity: .4; cursor: default; }
+
+/* ---------- Accueil ---------- */
+.recherche input {
+  width: 100%; height: 46px; padding: 0 16px;
+  border: 1px solid var(--bordure); border-radius: 12px;
+  background: var(--surface); color: var(--texte);
+  font: 17px var(--sans); /* 17px+ : pas de zoom auto sur iOS */
+  -webkit-appearance: none; appearance: none;
+}
+.recherche input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.puces {
+  display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.puces::-webkit-scrollbar { display: none; }
+.puce {
+  flex: none; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--bordure); background: var(--surface); color: var(--texte);
+  font: 500 .9rem var(--sans); cursor: pointer;
+}
+.puce[aria-pressed="true"] { background: var(--texte); border-color: var(--texte); color: var(--fond); }
+
+.compteur { color: var(--texte-doux); font-size: .9rem; margin: 10px 0; }
+
+.grille {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+.carte a {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon);
+  overflow: hidden; box-shadow: var(--ombre);
+  color: inherit; text-decoration: none;
+}
+.carte a:active { transform: scale(.98); }
+.carte__image { aspect-ratio: 4 / 3; background: var(--surface-2); display: grid; place-items: center; }
+.carte__image img { width: 100%; height: 100%; object-fit: cover; }
+.carte__initiale { font: 600 3rem var(--serif); color: var(--accent); opacity: .8; }
+.carte__texte { padding: 10px 12px 12px; }
+.carte__titre { font-size: 1.05rem; }
+.carte__meta { margin: 4px 0 0; color: var(--texte-doux); font-size: .82rem; }
+.carte__meta span + span::before { content: " · "; }
+.vide { text-align: center; color: var(--texte-doux); padding: 40px 0; }
+
+/* ---------- Page recette ---------- */
+.recette { max-width: 680px; margin: 0 auto; }
+.recette__image {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: var(--rayon); margin-bottom: 16px; background: var(--surface-2);
+}
+.recette__titre { font-size: 2rem; }
+.recette__description { color: var(--texte-doux); margin: 8px 0 0; }
+
+.temps { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.temps div {
+  flex: 1 1 0; min-width: 90px; padding: 8px 12px;
+  background: var(--surface); border: 1px solid var(--bordure); border-radius: 12px;
+}
+.temps dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texte-doux); }
+.temps dd { margin: 0; font-weight: 600; }
+
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; }
+.tags li { padding: 2px 10px; border-radius: 999px; background: var(--surface-2); font-size: .82rem; color: var(--texte-doux); }
+
+.outils { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 4px; }
+.portions { display: flex; align-items: center; gap: 12px; }
+.rendement { margin: 0; color: var(--texte-doux); }
+
+.section { margin-top: 28px; }
+.section h2 { font-size: 1.4rem; margin-bottom: 8px; }
+.section h3 { font: 600 .85rem var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 16px 0 4px; }
+
+.ingredients { list-style: none; margin: 0; padding: 0; }
+.ingredients li { border-bottom: 1px solid var(--bordure); }
+.ingredients label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; cursor: pointer; }
+.ingredients input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); }
+.ingredients input:checked + .ingredient { text-decoration: line-through; color: var(--texte-doux); }
+
+.etapes { list-style: none; counter-reset: etape; margin: 0; padding: 0; }
+.etapes li {
+  counter-increment: etape; position: relative;
+  padding: 12px 12px 12px 48px; margin: 0 -12px; border-radius: 12px;
+  cursor: pointer; transition: background-color .15s;
+}
+.etapes li::before {
+  content: counter(etape); position: absolute; left: 12px; top: 12px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-2); color: var(--texte-doux); font: 600 .85rem var(--sans);
+}
+.etapes li.courante { background: var(--surlignage); }
+.etapes li.courante::before { background: var(--accent); color: var(--accent-texte); }
+.etapes li:focus-visible { outline: 2px solid var(--accent); }
+
+.notes p { margin: 0; padding: 12px 14px; background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; }
+
+.recette__pied { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--bordure); color: var(--texte-doux); font-size: .88rem; }
+.recette__pied p { margin: 2px 0; }
+
+/* ---------- Titres de page ---------- */
+.titre-livre { font-size: 1.7rem; margin: 4px 0 14px; }
+
+/* ---------- Page « Ajouter » ---------- */
+.ajout { max-width: 680px; margin: 0 auto; }
+.avis {
+  padding: 12px 14px; border-radius: 12px; font-size: .92rem;
+  background: var(--surlignage); color: var(--texte);
+}
+.avis code { font-size: .85em; word-break: break-all; }
+.cle {
+  margin: 0 0 18px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--bordure); border-radius: 12px;
+}
+.cle summary { cursor: pointer; font-weight: 600; }
+.cle summary span { font-weight: 400; color: var(--texte-doux); }
+.cle p { font-size: .9rem; color: var(--texte-doux); }
+.ligne-boutons { display: flex; gap: 8px; margin-top: 10px; }
+.message:empty { display: none; }
+
+.onglets {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 16px;
+  background: var(--surface-2); border-radius: 12px;
+}
+.onglet {
+  height: 38px; border: 0; border-radius: 9px; background: transparent;
+  color: var(--texte-doux); font: 600 .95rem var(--sans); cursor: pointer;
+}
+.onglet[aria-selected="true"] { background: var(--surface); color: var(--texte); box-shadow: var(--ombre); }
+
+.formulaire { display: flex; flex-direction: column; gap: 14px; }
+.formulaire label { display: block; font-weight: 600; font-size: .95rem; }
+.formulaire label > input, .formulaire label > textarea { display: block; margin-top: 6px; }
+.formulaire small { font-weight: 400; color: var(--texte-doux); }
+.formulaire input, .formulaire textarea, .cle input {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid var(--bordure); border-radius: 10px;
+  background: var(--surface); color: var(--texte);
+  font: 17px/1.4 var(--sans); /* 17px : pas de zoom auto sur iOS */
+  -webkit-appearance: none; appearance: none;
+}
+.formulaire input[type="file"] { padding: 8px; font-size: 15px; }
+.formulaire textarea { resize: vertical; }
+.formulaire input:focus, .formulaire textarea:focus, .cle input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bouton--large { width: 100%; min-height: 48px; font-size: 1.05rem; margin-top: 4px; }
+
+.suivi {
+  margin-top: 20px; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--bordure); border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+}
+.suivi p { margin: 0; }
+.suivi p + p:not(:empty) { margin-top: 10px; }

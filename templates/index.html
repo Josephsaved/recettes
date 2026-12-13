@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block classe %}page-accueil{% endblock %}
+{% block contenu %}
+    <h1 class="titre-livre">{{ livre.titre }}</h1>
+    <div class="recherche">
+      <input id="recherche" type="search" placeholder="Rechercher un titre, un ingrédient…"
+             autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
+             aria-label="Rechercher une recette">
+    </div>
+
+    {% if tags %}
+    <div class="puces" role="group" aria-label="Filtrer par tag">
+      <button type="button" class="puce" data-tag="" aria-pressed="true">Toutes</button>
+      {% for t in tags %}
+      <button type="button" class="puce" data-tag="{{ t | lower }}" aria-pressed="false">{{ t }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <p class="compteur" id="compteur" aria-live="polite">{{ recettes | length }} recette{{ 's' if recettes | length > 1 }}</p>
+
+    <ul class="grille" id="grille">
+      {% for r in recettes %}
+      <li class="carte" data-search="{{ r.recherche }}" data-tags="{{ r.tags | map('lower') | join('|') }}">
+        <a href="recettes/{{ r.slug }}.html">
+          <div class="carte__image">
+            {% if r.image %}
+            <img src="{{ r.image | chemin_image(base) }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+            {% else %}
+            <span class="carte__initiale" aria-hidden="true">{{ (r.titre or '?')[0] | upper }}</span>
+            {% endif %}
+          </div>
+          <div class="carte__texte">
+            <h2 class="carte__titre">{{ r.titre }}</h2>
+            <p class="carte__meta">
+              {% if r.temps.total %}<span>{{ r.temps.total | duree }}</span>{% endif %}
+              {% if r.site %}<span>{{ r.site }}</span>{% elif r.manuel %}<span>Maison</span>{% endif %}
+            </p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="vide" id="vide" {% if recettes %}hidden{% endif %}>Aucune recette ne correspond.</p>
+{% endblock %}

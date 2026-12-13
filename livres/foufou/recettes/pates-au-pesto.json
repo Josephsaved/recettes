@@ -1,0 +1,44 @@
+{
+  "titre": "Pâtes au pesto",
+  "source": null,
+  "site": null,
+  "auteur": null,
+  "image": null,
+  "description": "Un souper prêt en 20 minutes avec un pesto maison au basilic.",
+  "portions": 4,
+  "rendement": "4 portions",
+  "temps": { "prep": 10, "cuisson": 12, "total": 22 },
+  "ingredients": [
+    {
+      "groupe": null,
+      "items": [
+        "400 g de pâtes (penne ou linguine)",
+        "Sel"
+      ]
+    },
+    {
+      "groupe": "Pesto",
+      "items": [
+        "2 tasses de feuilles de basilic",
+        "2 gousses d'ail",
+        "⅓ tasse de pignons de pin",
+        "½ tasse de parmesan râpé",
+        "½ tasse d'huile d'olive",
+        "2-3 c. à soupe de jus de citron",
+        "Poivre"
+      ]
+    }
+  ],
+  "etapes": [
+    "Cuire les pâtes al dente dans une grande casserole d'eau bouillante salée.",
+    "Pendant ce temps, griller les pignons à sec dans une poêle 2 à 3 minutes.",
+    "Mixer le basilic, l'ail, les pignons et le parmesan, puis ajouter l'huile en filet.",
+    "Assaisonner avec le jus de citron, du sel et du poivre.",
+    "Égoutter les pâtes en gardant ½ tasse d'eau de cuisson.",
+    "Mélanger les pâtes avec le pesto en ajoutant un peu d'eau de cuisson pour lier la sauce."
+  ],
+  "tags": ["rapide", "végé", "pâtes"],
+  "notes": null,
+  "manuel": true,
+  "ajoute_le": "2026-12-13"
+}

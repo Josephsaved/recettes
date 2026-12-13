@@ -1,0 +1,99 @@
+# Suivi d'avancement — Livre de recettes
+
+Référence : [brief-site-recettes.md](brief-site-recettes.md)
+Dernière mise à jour : 2026-12-13
+
+**Avancement global : 44 / 50 tâches (88 %)** — tout le code est écrit ; reste la mise en ligne.
+
+Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
+
+### 📌 Décisions
+- **13 déc. — Plusieurs livres dans un seul dépôt.** Premier livre : **Foufou** (`livres/foufou/`). Ajouter un livre plus tard : `py scripts/nouveau_livre.py "Prénom"`. Pas de 2ᵉ compte GitHub (interdit par GitHub) : tout est sur ton compte.
+- **13 déc. — Ajout depuis le site lui-même** (page « + Ajouter » : lien ou saisie rapide, photo du téléphone). Elle passe par GitHub en coulisse avec une **clé d'accès** collée une seule fois sur chaque téléphone ; tes proches n'ont pas besoin de compte GitHub.
+- **13 déc. — Photos gardées dans le dépôt** (`livres/<livre>/images/<slug>.jpg`, 1200 px max). Lien d'origine en secours si le téléchargement échoue.
+
+### ⚠️ Points d'attention
+- Lancer Python avec **`py`** (la commande `python` tombe sur le raccourci du Microsoft Store). Pour corriger : Paramètres → Applications → Paramètres avancés des applications → Alias d'exécution → désactiver « python.exe » et « python3.exe ».
+- Voir le site en local : `py scripts/build.py` puis `py -m http.server -d site` → http://localhost:8000
+- La page « Ajouter » ne marche qu'une fois en ligne (en local, elle affiche la commande à utiliser).
+- Limite connue : en changeant les portions, l'accord n'est pas ajusté (« 3 tasse »).
+
+---
+
+## 1. Structure du projet — 3/3 ✅
+- [x] Arborescence : `livres/<livre>/{livre.json, recettes/, images/}`, `scripts/`, `templates/`, `static/`, `.github/`, `tests/`
+- [x] `requirements.txt` (recipe-scrapers, requests, jinja2, pillow)
+- [x] Recettes d'exemple dans Foufou : pouding chômeur, pâtes au pesto, cookies (importée d'Allrecipes, avec photo)
+
+## 2. Import par lien (`scripts/import_recipe.py`) — 6/6 ✅
+- [x] Récupération de la page (`requests` + User-Agent navigateur)
+- [x] Extraction avec `recipe-scrapers` (champs en try/except, groupes d'ingrédients)
+- [x] Erreur claire si aucun ingrédient / étape (suggère la saisie rapide)
+- [x] Doublons (lien normalisé : sans www, `utm_…`, `#`, `/` final), par livre
+- [x] Photo gardée dans le dépôt
+- [x] Option `--html-file` pour tester hors ligne
+
+## 3. Saisie rapide (même script, mode `--issue`) — 7/7 ✅
+- [x] Détection auto du mode (ingrédients + étapes remplis → saisie ; sinon → lien)
+- [x] Retrait des puces / numéros / cases `[ ]` / « Étape 1 : », majuscule en début de ligne
+- [x] Groupes d'ingrédients (`Sauce :`)
+- [x] Temps (`15`, `1h30`, `1 h 30`, `2h`, `45 min`, `1:30`)
+- [x] Photo : envoyée depuis la page « Ajouter » ou jointe sur GitHub
+- [x] `_No response_` ignoré
+- [x] Slug (ASCII, 60 car. max, `-2`, `-3`…) + JSON + `$GITHUB_OUTPUT` (ok, slug, title, livre, error)
+
+## 4. Génération du site (`scripts/build.py` + templates) — 5/5 ✅
+- [x] `build.py` (Jinja2 → `site/`, dépôt lu dans `GITHUB_REPOSITORY`)
+- [x] **Plusieurs livres** : page d'accueil des livres, une adresse et une icône d'app par livre
+- [x] `base.html` (PWA, viewport-fit, theme-color clair/sombre)
+- [x] `index.html` du livre (recherche, filtres par tag, grille, compteur)
+- [x] `recipe.html` (gabarit unique)
+
+## 5. Front-end (`static/`) — 8/8 ✅ (à confirmer sur iPhone)
+- [x] `style.css` (clair/sombre auto, safe-area, ui-serif / system-ui)
+- [x] Recherche instantanée (sans tenir compte des accents) + filtres tags
+- [x] Portions −/+ (entiers, décimales, fractions, ½ ¼ ¾ ⅓, mixtes, plages)
+- [x] Ingrédients à cocher (barrés)
+- [x] Étape courante surlignée
+- [x] Bouton « Écran allumé » (Wake Lock + `visibilitychange`)
+- [x] Bouton « + Ajouter » (mène à la page d'ajout du livre)
+- [x] Manifest + icônes 180 px / 512 px
+
+## 5 bis. Page « Ajouter » (`templates/ajouter.html`, `static/ajouter.js`) — 5/5 ✅ (à tester en ligne)
+- [x] Clé d'accès enregistrée sur l'appareil (vérifiée auprès de GitHub)
+- [x] Onglets « Par lien » / « Saisie rapide » (`ajouter.html#saisie` ouvre la saisie)
+- [x] Photo du téléphone réduite (1600 px) puis envoyée
+- [x] Suivi en direct : « importée… publication… » → bouton « Voir la recette », ou message d'erreur
+- [x] `scripts/nouveau_livre.py` pour créer un livre
+
+## 6. GitHub (formulaires + workflows) — 5/5 ✅ (à tester en ligne)
+- [x] `ISSUE_TEMPLATE/1-lien.yml` (champ Livre facultatif)
+- [x] `ISSUE_TEMPLATE/2-saisie-rapide.yml`
+- [x] `ISSUE_TEMPLATE/config.yml` (`blank_issues_enabled: false`)
+- [x] `workflows/import.yml` : label + propriétaire, `ISSUE_BODY` en variable d'env., commit, publication, commentaire, fermeture ; erreur → commentaire, demande laissée ouverte
+- [x] `workflows/deploy.yml` : `workflow_call` depuis l'import, checkout de la branche par défaut, ignore les envois de photo
+
+## 7. Tests — 5/5 ✅
+- [x] Import hors ligne (`tests/page-recette.html`)
+- [x] Parseur de saisie rapide — `py -m unittest discover -s tests` : **19/19 OK**
+- [x] Doublons
+- [x] Rendu mobile 390 px clair/sombre (accueil des livres, livre, recette, page Ajouter)
+- [x] Mise à l'échelle des portions : 13/13 (`tests/echelle.html`)
+
+## 8. Mise en ligne — 0/6
+- [ ] Créer le dépôt GitHub et pousser le code
+- [ ] Settings → Pages → Source : **GitHub Actions**
+- [ ] Créer la **clé d'accès** (token fine-grained : ce dépôt seulement, Issues + Contents en écriture)
+- [ ] Premier ajout réel depuis le site (lien + saisie rapide avec photo)
+- [ ] Sur iPhone : Safari → Partager → **Sur l'écran d'accueil** ; vérifier « Écran allumé »
+- [ ] Donner l'adresse du livre + la clé à Foufou
+
+---
+
+## Journal
+- **2026-12-13** — Brief lu, suivi créé.
+- **2026-12-13** — Section 1 : dossiers, `requirements.txt`, 2 recettes d'exemple. (Python est bien installé : utiliser `py`.)
+- **2026-12-13** — Sections 4 et 5 : génération du site, gabarits, style, JS, icônes. Testé à 390 px clair/sombre.
+- **2026-12-13** — Section 2 : import par lien avec photo gardée. Testé hors ligne et sur Allrecipes.
+- **2026-12-13** — Nouvelle orientation : plusieurs livres (Foufou en premier) + ajout depuis le site. Recettes déplacées dans `livres/foufou/`. Sections 3, 5 bis, 6 et 7 faites : saisie rapide, page « Ajouter », formulaires et workflows GitHub, 19 tests automatiques OK, YAML validé.
+- **Prochaine étape :** section 8, la mise en ligne (je peux préparer git et créer le dépôt avec toi).

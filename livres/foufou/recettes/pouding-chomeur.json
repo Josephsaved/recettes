@@ -1,0 +1,45 @@
+{
+  "titre": "Pouding chômeur",
+  "source": null,
+  "site": null,
+  "auteur": "Recette de famille",
+  "image": null,
+  "description": "Le classique québécois : un gâteau moelleux qui cuit dans un sirop d'érable et de crème.",
+  "portions": 8,
+  "rendement": "8 portions",
+  "temps": { "prep": 15, "cuisson": 40, "total": 55 },
+  "ingredients": [
+    {
+      "groupe": "Pâte",
+      "items": [
+        "1 1/2 tasse de farine tout usage",
+        "2 c. à thé de poudre à pâte",
+        "¼ c. à thé de sel",
+        "½ tasse de beurre ramolli",
+        "¾ tasse de sucre",
+        "2 œufs",
+        "¾ tasse de lait"
+      ]
+    },
+    {
+      "groupe": "Sirop",
+      "items": [
+        "1 1/2 tasse de sirop d'érable",
+        "1 tasse de crème 35 %"
+      ]
+    }
+  ],
+  "etapes": [
+    "Préchauffer le four à 180 °C (350 °F) et beurrer un plat de 23 × 33 cm.",
+    "Mélanger la farine, la poudre à pâte et le sel dans un bol.",
+    "Dans un autre bol, battre le beurre et le sucre jusqu'à ce que le mélange soit crémeux, puis ajouter les œufs un à un.",
+    "Incorporer les ingrédients secs en alternant avec le lait.",
+    "Étendre la pâte dans le plat.",
+    "Porter à ébullition le sirop d'érable et la crème, puis verser doucement sur la pâte.",
+    "Cuire 40 à 45 minutes, jusqu'à ce que le dessus soit doré. Servir tiède."
+  ],
+  "tags": ["dessert", "québécois", "érable"],
+  "notes": "Encore meilleur avec une boule de crème glacée à la vanille.",
+  "manuel": true,
+  "ajoute_le": "2026-12-13"
+}

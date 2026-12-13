@@ -1,0 +1,51 @@
+{
+  "titre": "Best Chocolate Chip Cookies",
+  "source": "https://www.allrecipes.com/recipe/10813/best-chocolate-chip-cookies/",
+  "site": "allrecipes.com",
+  "auteur": "Dora",
+  "image": "images/best-chocolate-chip-cookies.jpg",
+  "description": "This classic chocolate chip cookie recipe makes deliciously buttery cookies with crisp edges, chewy middles, and gooey chocolate chips in every bite.",
+  "portions": 4,
+  "rendement": "4 cookies",
+  "temps": {
+    "prep": 20,
+    "cuisson": 10,
+    "total": 30
+  },
+  "ingredients": [
+    {
+      "groupe": null,
+      "items": [
+        "1 cup butter, softened",
+        "1 cup white sugar",
+        "1 cup packed brown sugar",
+        "2 eggs",
+        "2 teaspoons vanilla extract",
+        "1 teaspoon baking soda",
+        "2 teaspoons hot water",
+        "0.5 teaspoon salt",
+        "3 cups all-purpose flour",
+        "2 cups semisweet chocolate chips",
+        "1 cup chopped walnuts"
+      ]
+    }
+  ],
+  "etapes": [
+    "Gather your ingredients, making sure your butter is softened, and your eggs are room temperature.",
+    "Preheat the oven to 350 degrees F (175 degrees C). Beat butter, white sugar, and brown sugar together in a large bowl with an electric mixer until light and creamy, about 4 minutes.",
+    "Beat in eggs, one at a time, then stir in vanilla.",
+    "Dissolve baking soda in hot water; add to batter along with salt and mix until combined.",
+    "Stir in flour just until no dry streaks remain. Fold in chocolate chips and walnuts, if using, until evenly distributed.",
+    "Drop rounded 1 ½-tablespoon portions of dough 2 inches apart onto ungreased baking sheets, using a medium cookie scoop if desired.",
+    "Bake in the preheated oven until the edges are lightly browned and the centers are just set, about 10 minutes.",
+    "Let the cookies cool briefly on the baking sheets, then transfer them to a wire rack to cool completely.",
+    "Serve or store cooled cookies in an airtight container."
+  ],
+  "tags": [
+    "dessert",
+    "biscuits"
+  ],
+  "notes": null,
+  "manuel": false,
+  "ajoute_le": "2026-12-13"
+}

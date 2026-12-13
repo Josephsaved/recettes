@@ -1,0 +1,117 @@
+name: Importer une recette
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+# Une importation à la fois : deux ajouts rapprochés ne se marchent pas dessus
+concurrency:
+  group: import-recette
+  cancel-in-progress: false
+
+jobs:
+  import:
+    # Seulement les demandes « recette » ouvertes par le propriétaire du dépôt
+    # (la page « Ajouter » utilise sa clé) : personne d'autre ne peut ajouter.
+    if: >-
+      contains(github.event.issue.labels.*.name, 'recette') &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.importer.outputs.ok }}
+      slug: ${{ steps.importer.outputs.slug }}
+      livre: ${{ steps.importer.outputs.livre }}
+      title: ${{ steps.importer.outputs.title }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Importer
+        id: importer
+        continue-on-error: true
+        env:
+          # Passé par variable d'environnement, jamais collé dans la commande (injection)
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/import_recipe.py --issue
+
+      - name: Enregistrer la recette
+        if: steps.importer.outputs.ok == 'true'
+        env:
+          TITRE: ${{ steps.importer.outputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A livres
+          git commit -m "Recette : $TITRE"
+          git pull --rebase
+          git push
+
+      - name: Signaler l'erreur
+        if: steps.importer.outputs.ok != 'true'
+        uses: actions/github-script@v7
+        env:
+          ERREUR: ${{ steps.importer.outputs.error }}
+        with:
+          script: |
+            const msg = process.env.ERREUR || "Erreur inattendue pendant l'import (voir l'onglet Actions du dépôt).";
+            await github.rest.issues.createComment({
+              ...context.repo, issue_number: context.issue.number,
+              body: `<!-- recette-erreur -->\n❌ ${msg}`,
+            });
+            core.setFailed(msg);
+
+  deploy:
+    needs: import
+    if: needs.import.outputs.ok == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+  terminer:
+    needs: [import, deploy]
+    if: always() && needs.import.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          SLUG: ${{ needs.import.outputs.slug }}
+          LIVRE: ${{ needs.import.outputs.livre }}
+          TITRE: ${{ needs.import.outputs.title }}
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          DEPLOY: ${{ needs.deploy.result }}
+        with:
+          script: |
+            const { SLUG, LIVRE, TITRE, PAGE_URL, DEPLOY } = process.env;
+            if (DEPLOY !== "success") {
+              await github.rest.issues.createComment({
+                ...context.repo, issue_number: context.issue.number,
+                body: "<!-- recette-erreur -->\n⚠️ La recette est enregistrée, mais la publication du site a échoué (voir l'onglet Actions).",
+              });
+              core.setFailed("Publication échouée");
+              return;
+            }
+            const base = (PAGE_URL || "").replace(/\/?$/, "/");
+            const lien = `${base}${LIVRE}/recettes/${SLUG}.html`;
+            await github.rest.issues.createComment({
+              ...context.repo, issue_number: context.issue.number,
+              body: `<!-- recette-ok slug=${SLUG} -->\n✅ **${TITRE}** est dans le livre : ${lien}`,
+            });
+            await github.rest.issues.update({
+              ...context.repo, issue_number: context.issue.number,
+              state: "closed", state_reason: "completed",
+            });

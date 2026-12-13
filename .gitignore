@@ -1,0 +1,5 @@
+# Site généré par scripts/build.py (publié par GitHub Actions)
+site/
+__pycache__/
+*.pyc
+.venv/

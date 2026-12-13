@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block titre %}{{ livre.titre if livre else 'Livres de recettes' }}{% endblock %}</title>
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="{{ livre.nom if livre else 'Recettes' }}">
+  <meta name="referrer" content="no-referrer">
+  {% if livre %}
+  <link rel="manifest" href="{{ base }}manifest.webmanifest">
+  {% else %}
+  <link rel="manifest" href="{{ racine }}static/manifest.webmanifest">
+  {% endif %}
+  <link rel="icon" href="{{ racine }}static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ racine }}static/apple-touch-icon.png">
+  <link rel="stylesheet" href="{{ racine }}static/style.css">
+</head>
+<body class="{% block classe %}{% endblock %}">
+  <header class="entete">
+    {% if livre %}
+    <a class="entete__titre" href="{{ base or './' }}">{{ livre.nom }}</a>
+    {% block action %}<a class="bouton bouton--plein" href="{{ base }}ajouter.html">+ Ajouter</a>{% endblock %}
+    {% else %}
+    <span class="entete__titre">Livres de recettes</span>
+    {% endif %}
+  </header>
+  <main class="contenu">
+{% block contenu %}{% endblock %}
+  </main>
+  {% block scripts %}<script src="{{ racine }}static/app.js" defer></script>{% endblock %}
+</body>
+</html>
