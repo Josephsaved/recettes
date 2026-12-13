@@ -1,0 +1,41 @@
+{
+  "titre": "Brownies moelleux",
+  "source": "https://www.ricardocuisine.com/recettes/1035-brownies-moelleux",
+  "site": "ricardocuisine.com",
+  "auteur": "Ricardocuisine",
+  "image": "images/brownies-moelleux.jpg",
+  "description": "Les amateurs de chocolat trouvent ici un dessert au chocolat réconfortant qui se prépare facilement. On mélange quelques ingrédients simples pour obtenir une pâte riche qui, à la cuisson, donne des carrés tendres et fondants. Cette recette de brownies moelleux facile est parfaite comme idée de dessert gourmand à partager.",
+  "portions": 8,
+  "rendement": "8 portions",
+  "temps": {
+    "prep": 20,
+    "cuisson": 30,
+    "total": 50
+  },
+  "ingredients": [
+    {
+      "groupe": null,
+      "items": [
+        "115 g (3/4 tasse) de farine tout usage non blanchie",
+        "25 g (1/4 tasse) de cacao, tamisé",
+        "1 ml (1/4 c. à thé) de sel",
+        "170 g (6 oz) de chocolat noir, haché",
+        "170 g (3/4 tasse) de beurre non salé, coupé en cubes",
+        "210 g (1 tasse) de sucre",
+        "5 ml (1 c. à thé) d'extrait de vanille",
+        "3 oeufs"
+      ]
+    }
+  ],
+  "etapes": [
+    "Brownies moelleux",
+    "Placer la grille dans le centre du four. Préchauffer le four à 165 °C (325 °F). Beurrer un moule carré de 20 cm (8 po) et le tapisser d'une bande de papier parchemin en la laissant dépasser sur deux côtés.",
+    "Dans un bol, mélanger la farine, le cacao et le sel.",
+    "Dans un bol, au-dessus d'un bain-marie, fondre le chocolat et le beurre. Retirer le bol du bain-marie. Incorporer le sucre et la vanille au fouet. Ajouter les oeufs, un à la fois, et fouetter 2 minutes. Incorporer délicatement les ingrédients secs. Répartir la pâte dans le moule.",
+    "Cuire au four de 30 à 35 minutes ou jusqu'à ce qu'un cure-dents inséré au centre du brownies en ressorte avec quelques grumeaux et non pas complètement propre. Laisser refroidir dans le moule de 2 à 3 heures. Démouler et couper en carrés."
+  ],
+  "tags": [],
+  "notes": null,
+  "manuel": false,
+  "ajoute_le": "2026-12-13"
+}
