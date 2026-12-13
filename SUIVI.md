@@ -80,7 +80,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait · `[!]` bloqué
 - [x] Parseur de saisie rapide + classement — `py -m unittest discover -s tests` : **22/22 OK**
 - [x] Doublons
 - [x] Rendu mobile 390 px clair/sombre (accueil des livres, livre, recette, page Ajouter)
-- [x] Mise à l'échelle des portions : 13/13 (`tests/echelle.html`)
+- [x] Mise à l'échelle des portions : 17/17, dont les mesures entre parenthèses (`tests/echelle.html`)
 
 ## 8. Mise en ligne — 3/6
 Dépôt : https://github.com/Josephsaved/recettes (public)
@@ -107,4 +107,5 @@ Dépôt : https://github.com/Josephsaved/recettes (public)
 - **2026-12-13** — ✅ **Premier ajout réel par lien** : « Brownies moelleux » (Ricardo), importée avec sa photo et publiée.
 - **2026-12-13** — Retour : la recette n'était pas classée. Ajout du **classement automatique** : catégorie du site (« Desserts » → dessert, « Main Dish » → plat principal…) + catégorie déduite du titre (brownies → dessert + chocolat, poulet, pâtes, soupe…). Tes tags passent en premier. `scripts/classer.py` a classé les recettes existantes. 22 tests OK.
 - **2026-12-13** — Retour : **l'accueil du livre montre seulement les catégories** (Déjeuners, Entrées, Soupes, Salades, Plats principaux, Pâtes, Poulet, Bœuf, Porc, Poissons, Fruits de mer, Accompagnements, Pains, Sauces, Desserts, Boissons, Collations, Autres ; seulement celles qui ont des recettes). Dans une catégorie : recettes **par ordre alphabétique**, filtres par tags (chocolat, érable…). La recherche de l'accueil cherche dans toutes les recettes. Sur une recette, le retour mène à sa catégorie (« ‹ Desserts »).
+- **2026-12-13** — Retour : le lien d'origine était seulement en bas de page. Ajout d'un bouton **« Voir la recette originale ↗ »** sous le titre (« Voir la source ↗ » pour une saisie rapide avec lien vidéo), ouvert dans un nouvel onglet. Corrigé aussi : les portions changent maintenant la 2ᵉ mesure entre parenthèses (« 115 g (3/4 tasse) » ×2 → « 230 g (1 ½ tasse) »). 17/17 cas OK.
 - **Prochaine étape :** essayer la saisie rapide avec une photo.

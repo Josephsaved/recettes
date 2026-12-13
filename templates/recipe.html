@@ -10,6 +10,12 @@
 
       <h1 class="recette__titre">{{ r.titre }}</h1>
       {% if r.description %}<p class="recette__description">{{ r.description }}</p>{% endif %}
+      {% if r.source %}
+      <a class="lien-source" href="{{ r.source }}" target="_blank" rel="noopener noreferrer">
+        <span>{{ 'Voir la source' if r.manuel else 'Voir la recette originale' }}</span>
+        <small>{{ r.site or r.source }} ↗</small>
+      </a>
+      {% endif %}
 
       {% if r.temps.prep or r.temps.cuisson or r.temps.total %}
       <dl class="temps">
@@ -65,7 +71,7 @@
       {% endif %}
 
       <footer class="recette__pied">
-        {% if r.source %}<p>Source : <a href="{{ r.source }}" rel="noopener noreferrer">{{ r.site or r.source }}</a></p>{% endif %}
+        {% if r.source %}<p>Source : <a href="{{ r.source }}" target="_blank" rel="noopener noreferrer">{{ r.site or r.source }}</a></p>{% endif %}
         {% if r.auteur %}<p>Auteur : {{ r.auteur }}</p>{% endif %}
         {% if r.ajoute_le %}<p>Ajoutée le {{ r.ajoute_le | date_fr }}</p>{% endif %}
       </footer>

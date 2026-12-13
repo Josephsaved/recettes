@@ -247,3 +247,14 @@ img { max-width: 100%; display: block; }
 .grille--categories, .page-accueil #grille { margin-top: 16px; }
 .page-accueil .compteur:not([hidden]) + .grille { margin-top: 0; }
 .carte--categorie .carte__titre { font-size: 1.15rem; }
+
+/* ---------- Lien vers la recette d'origine ---------- */
+.lien-source {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 14px; padding: 12px 16px;
+  background: var(--surface); border: 1px solid var(--bordure); border-radius: 12px;
+  color: var(--lien); text-decoration: none; font-weight: 600;
+}
+.lien-source small { color: var(--texte-doux); font-weight: 400; font-size: .85rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lien-source:active { transform: scale(.99); }

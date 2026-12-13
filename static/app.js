@@ -96,7 +96,11 @@ function mettreAEchelle(texte, facteur) {
   if (!m) return texte;
   let qte = ecrireNombre(lireNombre(m[1]) * facteur);
   if (m[3]) qte += m[2] + ecrireNombre(lireNombre(m[3]) * facteur);
-  return qte + texte.slice(m[0].length);
+  let reste = texte.slice(m[0].length);
+  // Deuxième mesure entre parenthèses : « 115 g (3/4 tasse) »
+  const p = reste.match(/^(\s*[^\s(]{0,12}\s*\()([^)]*)\)/);
+  if (p && RE_QTE.test(p[2])) reste = p[1] + mettreAEchelle(p[2], facteur) + ")" + reste.slice(p[0].length);
+  return qte + reste;
 }
 window.mettreAEchelle = mettreAEchelle; // pour les tests dans la console
 

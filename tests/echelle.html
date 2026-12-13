@@ -6,7 +6,9 @@
 const cas = [["½ tasse", 2, "1 tasse"], ["1 1/2 tasse", 2, "3 tasse"], ["2-3 c. à soupe", 2, "4-6 c. à soupe"],
   ["¼ c. à thé de sel", 2, "½ c. à thé de sel"], ["400 g de pâtes", 1.25, "500 g de pâtes"], ["2 œufs", 0.5, "1 œufs"],
   ["⅓ tasse", 3, "1 tasse"], ["1,5 kg", 2, "3 kg"], ["2 à 3 gousses", 2, "4 à 6 gousses"], ["Sel", 2, "Sel"],
-  ["¾ tasse de sucre", 1/8, "⅛ tasse de sucre"], ["1 1/2 tasse", 1.5, "2 ¼ tasse"], ["2 c. à thé", 2, "4 c. à thé"]];
+  ["¾ tasse de sucre", 1/8, "⅛ tasse de sucre"], ["1 1/2 tasse", 1.5, "2 ¼ tasse"], ["2 c. à thé", 2, "4 c. à thé"],
+  ["115 g (3/4 tasse) de farine", 2, "230 g (1 ½ tasse) de farine"], ["1 ml (1/4 c. à thé) de sel", 2, "2 ml (½ c. à thé) de sel"],
+  ["2 œufs (gros)", 2, "4 œufs (gros)"], ["250 ml (1 tasse) de lait", 0.5, "125 ml (½ tasse) de lait"]];
 let ok = 0, lignes = [];
 for (const [t, f, att] of cas) { const r = mettreAEchelle(t, f); const b = r === att; ok += b;
   lignes.push((b ? "OK    " : "ECHEC ") + t + " x" + f + " -> " + r + (b ? "" : "   (attendu : " + att + ")")); }
