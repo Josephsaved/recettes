@@ -108,4 +108,13 @@ Dépôt : https://github.com/Josephsaved/recettes (public)
 - **2026-12-13** — Retour : la recette n'était pas classée. Ajout du **classement automatique** : catégorie du site (« Desserts » → dessert, « Main Dish » → plat principal…) + catégorie déduite du titre (brownies → dessert + chocolat, poulet, pâtes, soupe…). Tes tags passent en premier. `scripts/classer.py` a classé les recettes existantes. 22 tests OK.
 - **2026-12-13** — Retour : **l'accueil du livre montre seulement les catégories** (Déjeuners, Entrées, Soupes, Salades, Plats principaux, Pâtes, Poulet, Bœuf, Porc, Poissons, Fruits de mer, Accompagnements, Pains, Sauces, Desserts, Boissons, Collations, Autres ; seulement celles qui ont des recettes). Dans une catégorie : recettes **par ordre alphabétique**, filtres par tags (chocolat, érable…). La recherche de l'accueil cherche dans toutes les recettes. Sur une recette, le retour mène à sa catégorie (« ‹ Desserts »).
 - **2026-12-13** — Retour : le lien d'origine était seulement en bas de page. Ajout d'un bouton **« Voir la recette originale ↗ »** sous le titre (« Voir la source ↗ » pour une saisie rapide avec lien vidéo), ouvert dans un nouvel onglet. Corrigé aussi : les portions changent maintenant la 2ᵉ mesure entre parenthèses (« 115 g (3/4 tasse) » ×2 → « 230 g (1 ½ tasse) »). 17/17 cas OK.
-- **Prochaine étape :** essayer la saisie rapide avec une photo.
+- **2026-12-14** — Liens redonnés (livre, Ajouter, dépôt, Actions). Expliqué comment mettre le site en **app sur iPhone** : Safari → Partager → « Sur l'écran d'accueil ». Dans l'app, il faut recoller la clé une fois, parce qu'elle a sa propre mémoire, séparée de Safari. « Écran allumé » demande iOS 16.4 ou plus. Le serveur local du PC (port 8000) a été arrêté par Windows faute de mémoire ; il n'est plus utile depuis la mise en ligne.
+- **2026-12-14** — Conversation et avancement enregistrés.
+- **Prochaine étape :** essayer la saisie rapide avec une photo, puis installer l'app sur l'iPhone et vérifier « Écran allumé ».
+
+### 🔁 Pour reprendre plus tard
+- Livre : https://josephsaved.github.io/recettes/foufou/
+- Ajouter : https://josephsaved.github.io/recettes/foufou/ajouter.html
+- Dépôt : https://github.com/Josephsaved/recettes · Actions : https://github.com/Josephsaved/recettes/actions
+- Tests : `py -m unittest discover -s tests` · Générer le site : `py scripts/build.py`
+- Nouveau livre : `py scripts/nouveau_livre.py "Nom"` · Reclasser : `py scripts/classer.py`
